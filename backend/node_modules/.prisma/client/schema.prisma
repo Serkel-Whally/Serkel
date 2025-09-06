@@ -1,0 +1,128 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id          String   @id @default(cuid())
+  name        String
+  email       String   @unique
+  password    String
+  role        String   @default("TEAM_MEMBER")
+  avatar      String?
+  isActive    Boolean  @default(true)
+  lastLoginAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  assignedTasks Task[] @relation("TaskAssignee")
+  projects      Project[] @relation("ProjectTeam")
+  createdProjects Project[] @relation("ProjectCreator")
+  clientProjects Project[] @relation("ProjectClient")
+  timeEntries   TimeEntry[]
+  comments      Comment[]
+
+  @@map("users")
+}
+
+model Project {
+  id          String      @id @default(cuid())
+  name        String
+  description String?
+  status      String      @default("PLANNING")
+  priority    String      @default("MEDIUM")
+  startDate   DateTime?
+  endDate     DateTime?
+  budget      Float       @default(0)
+  spent       Float       @default(0)
+  progress    Int         @default(0) // 0-100
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  // Relations
+  clientId    String
+  client      User        @relation("ProjectClient", fields: [clientId], references: [id])
+  creatorId   String
+  creator     User        @relation("ProjectCreator", fields: [creatorId], references: [id])
+  team        User[]      @relation("ProjectTeam")
+  tasks       Task[]
+  timeEntries TimeEntry[]
+  comments    Comment[]
+
+  @@map("projects")
+}
+
+model Task {
+  id            String     @id @default(cuid())
+  title         String
+  description   String?
+  status        String     @default("TODO")
+  priority      String     @default("MEDIUM")
+  dueDate       DateTime?
+  estimatedHours Float?
+  actualHours   Float?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  projectId   String
+  project     Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assigneeId  String?
+  assignee    User?      @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  timeEntries TimeEntry[]
+  comments    Comment[]
+
+  @@map("tasks")
+}
+
+model TimeEntry {
+  id        String   @id @default(cuid())
+  description String?
+  hours     Float
+  date      DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  projectId String
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  taskId    String?
+  task      Task?     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@map("time_entries")
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  taskId    String?
+  task      Task?    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@map("comments")
+}
+
+// Note: Using String types instead of enums for SQLite compatibility
+// Valid values:
+// Role: ADMIN, PROJECT_MANAGER, TEAM_MEMBER, CLIENT
+// ProjectStatus: PLANNING, ACTIVE, ON_HOLD, COMPLETED, CANCELLED
+// TaskStatus: TODO, IN_PROGRESS, REVIEW, DONE
+// Priority: LOW, MEDIUM, HIGH, URGENT
+

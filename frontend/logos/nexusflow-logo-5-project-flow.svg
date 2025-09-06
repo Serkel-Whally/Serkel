@@ -1,0 +1,66 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="58" fill="url(#gradient5)" stroke="#4361ee" stroke-width="2"/>
+  
+  <!-- Central project hub -->
+  <rect x="50" y="50" width="20" height="20" rx="4" fill="#ffffff" stroke="#4361ee" stroke-width="2"/>
+  
+  <!-- Project elements flowing in -->
+  <!-- Task cards -->
+  <rect x="20" y="25" width="12" height="8" rx="2" fill="#f72585" opacity="0.8">
+    <animateTransform attributeName="transform" type="translate" values="0,0;15,15" dur="3s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="25" y="35" width="10" height="6" rx="1" fill="#4cc9f0" opacity="0.8">
+    <animateTransform attributeName="transform" type="translate" values="0,0;12,12" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+  </rect>
+  
+  <!-- Team members -->
+  <circle cx="90" cy="30" r="6" fill="#3a0ca3" opacity="0.8">
+    <animateTransform attributeName="transform" type="translate" values="0,0;-15,15" dur="3s" repeatCount="indefinite" begin="1s"/>
+  </circle>
+  <circle cx="95" cy="40" r="5" fill="#4361ee" opacity="0.8">
+    <animateTransform attributeName="transform" type="translate" values="0,0;-12,12" dur="3s" repeatCount="indefinite" begin="1.5s"/>
+  </circle>
+  
+  <!-- Client feedback -->
+  <path d="M25 85 Q35 75 45 85" stroke="#f72585" stroke-width="3" fill="none" stroke-linecap="round">
+    <animate attributeName="stroke-dasharray" values="0,25;25,0" dur="2s" repeatCount="indefinite" begin="2s"/>
+  </path>
+  <circle cx="30" cy="90" r="3" fill="#f72585" opacity="0.8">
+    <animateTransform attributeName="transform" type="translate" values="0,0;15,-5" dur="3s" repeatCount="indefinite" begin="2s"/>
+  </circle>
+  
+  <!-- Time tracking -->
+  <circle cx="90" cy="85" r="8" fill="none" stroke="#4cc9f0" stroke-width="2" opacity="0.8">
+    <animate attributeName="stroke-dasharray" values="0,50;50,0" dur="2s" repeatCount="indefinite" begin="2.5s"/>
+  </circle>
+  <path d="M90 85 L90 80" stroke="#4cc9f0" stroke-width="2" opacity="0.8">
+    <animateTransform attributeName="transform" type="rotate" values="0 90 85;360 90 85" dur="3s" repeatCount="indefinite" begin="2.5s"/>
+  </path>
+  
+  <!-- Central N -->
+  <text x="60" y="68" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="bold" fill="#4361ee">N</text>
+  
+  <!-- Flow arrows -->
+  <path d="M35 35 L50 50" stroke="#4361ee" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6">
+    <animate attributeName="stroke-dasharray" values="0,20;20,0" dur="1.5s" repeatCount="indefinite"/>
+  </path>
+  <path d="M85 35 L70 50" stroke="#4361ee" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6">
+    <animate attributeName="stroke-dasharray" values="0,20;20,0" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
+  </path>
+  <path d="M35 85 L50 70" stroke="#4361ee" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6">
+    <animate attributeName="stroke-dasharray" values="0,20;20,0" dur="1.5s" repeatCount="indefinite" begin="1s"/>
+  </path>
+  <path d="M85 85 L70 70" stroke="#4361ee" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6">
+    <animate attributeName="stroke-dasharray" values="0,20;20,0" dur="1.5s" repeatCount="indefinite" begin="1.5s"/>
+  </path>
+  
+  <!-- Gradient definitions -->
+  <defs>
+    <linearGradient id="gradient5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4361ee;stop-opacity:0.1" />
+      <stop offset="50%" style="stop-color:#f72585;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#4cc9f0;stop-opacity:0.1" />
+    </linearGradient>
+  </defs>
+</svg>

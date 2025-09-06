@@ -1,0 +1,35 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="58" fill="url(#gradient1)" stroke="#4361ee" stroke-width="2"/>
+  
+  <!-- Central hub node -->
+  <circle cx="60" cy="60" r="12" fill="#ffffff" stroke="#4361ee" stroke-width="2"/>
+  
+  <!-- Outer nodes -->
+  <circle cx="30" cy="30" r="8" fill="#f72585"/>
+  <circle cx="90" cy="30" r="8" fill="#4cc9f0"/>
+  <circle cx="30" cy="90" r="8" fill="#3a0ca3"/>
+  <circle cx="90" cy="90" r="8" fill="#4361ee"/>
+  
+  <!-- Connecting lines with flow effect -->
+  <path d="M30 30 Q45 45 60 60" stroke="#4361ee" stroke-width="3" fill="none" stroke-linecap="round">
+    <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M90 30 Q75 45 60 60" stroke="#4cc9f0" stroke-width="3" fill="none" stroke-linecap="round">
+    <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+  </path>
+  <path d="M30 90 Q45 75 60 60" stroke="#3a0ca3" stroke-width="3" fill="none" stroke-linecap="round">
+    <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite" begin="1s"/>
+  </path>
+  <path d="M90 90 Q75 75 60 60" stroke="#f72585" stroke-width="3" fill="none" stroke-linecap="round">
+    <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite" begin="1.5s"/>
+  </path>
+  
+  <!-- Gradient definitions -->
+  <defs>
+    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4361ee;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#3a0ca3;stop-opacity:0.1" />
+    </linearGradient>
+  </defs>
+</svg>

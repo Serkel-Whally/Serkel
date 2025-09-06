@@ -1,0 +1,31 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="58" fill="url(#gradient2)" stroke="#4361ee" stroke-width="2"/>
+  
+  <!-- Main flow arrow -->
+  <path d="M25 60 L75 60 L65 50 M75 60 L65 70" stroke="#4361ee" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite"/>
+  </path>
+  
+  <!-- Flow particles -->
+  <circle cx="35" cy="60" r="3" fill="#f72585">
+    <animate attributeName="cx" values="35;70" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="40" cy="55" r="2" fill="#4cc9f0">
+    <animate attributeName="cx" values="40;75" dur="2s" repeatCount="indefinite" begin="0.3s"/>
+  </circle>
+  <circle cx="45" cy="65" r="2" fill="#3a0ca3">
+    <animate attributeName="cx" values="45;80" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+  </circle>
+  
+  <!-- Central N symbol -->
+  <path d="M50 45 L50 75 L55 75 L55 50 L60 50 L60 75 L65 75 L65 45 L60 45 L60 40 L55 40 L55 45 Z" fill="#ffffff"/>
+  
+  <!-- Gradient definitions -->
+  <defs>
+    <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4361ee;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#f72585;stop-opacity:0.1" />
+    </linearGradient>
+  </defs>
+</svg>
